@@ -75,6 +75,8 @@ def provisioning_state(db):
     cancellations = db.get('cancellations') or []
     detail += '; Kuendigungen offen >24 h: ' + (
         ', '.join(str(c) for c in cancellations) if cancellations else 'keine')
+    if db.get('cancellations_no_account'):
+        detail += f"; ohne Konto (Formular-Spam, zaehlt nicht): {db['cancellations_no_account']}"
     ok = (db['provisioning'] == 0 and db['pending'] == 0
           and not stranded and not unsuspended and not unreminded
           and not cancellations and not unpaid)
@@ -207,10 +209,18 @@ SELECT json_build_object(
  -- The cancellation form issues a receipt promising action within two working
  -- days. Nothing has ever read that table; an unhandled row is a promise we are
  -- already breaking, and the customer has a legal claim to it being kept.
+ -- Since 29 Nov 2026 a bot floods the public form (30-50 rows/h, random
+ -- addresses). A request from an address with no BookHost account has no
+ -- contract to cancel, so it cannot be a promise we are breaking; those rows
+ -- are counted separately (shown, never failing) instead of paging.
  'cancellations', COALESCE((SELECT json_agg(c.id ORDER BY c.created_at) FROM cancellation_requests c
    WHERE c.handled_at IS NULL AND c.created_at < now()-interval '24 hours'
+     AND EXISTS (SELECT 1 FROM users u WHERE lower(u.email)=lower(c.email))
      AND NOT EXISTS (SELECT 1 FROM users u JOIN teams team ON team.owner_user_id=u.id
        WHERE lower(u.email)=lower(c.email) AND team.is_showcase)), '[]'::json),
+ 'cancellations_no_account', (SELECT count(*) FROM cancellation_requests c
+   WHERE c.handled_at IS NULL AND c.created_at < now()-interval '24 hours'
+     AND NOT EXISTS (SELECT 1 FROM users u WHERE lower(u.email)=lower(c.email))),
  -- A trial that runs out while nobody was told is a customer lost in silence.
  -- The hourly job writes the notice; nothing until now checked that it did.
  'unreminded', COALESCE((SELECT json_agg(t.name ORDER BY t.name) FROM subscriptions s

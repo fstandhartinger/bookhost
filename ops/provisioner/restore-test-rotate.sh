@@ -6,6 +6,7 @@
 # nobody restores is a guess. This picks the tenant whose last restore test is
 # oldest — or that was never tested — and tests that one, so every tenant comes
 # round in turn without ever running more than one restore at a time.
+# A tenant pending contract-end removal leaves the rotation until it resumes.
 #
 # Log: tenants/restore-test.log, next to backup.log, one line per run:
 #   <ISO time> <slug> OK|FAIL
@@ -29,6 +30,10 @@ for tenant in "$PROVISIONER_STATE_DIR"/*; do
   slug=$(basename "$tenant")
   [[ "$slug" != restore* ]] || continue
   [[ -f "$tenant/.initialized" && -f "$tenant/docker-compose.yml" ]] || continue
+  if [[ -f "$tenant/.destroy_requested_at" && -f "$tenant/.contract_end_destroy" ]]; then
+    printf '%s skip restore-test %s (contract ended)\n' "$(stamp)" "$slug"
+    continue
+  fi
   seen=""
   verdict=""
   if [[ -f "$log" ]]; then

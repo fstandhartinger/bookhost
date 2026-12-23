@@ -178,10 +178,18 @@ Theme::listen(ThemeEvents::ROUTES_REGISTER_WEB, function (Router $router) {
 
             $updated = app(PageRepo::class)->update($page, [
                 'html' => $html,
+                // BookStack 26.12 renamed the revision note from `summary` to
+                // `changelog`; each version ignores the key it does not know.
                 'summary' => 'Live edit session',
+                'changelog' => 'Live edit session',
             ]);
             return response()->json(['revisionCount' => (int) $updated->revision_count]);
         });
     });
-    $route->withoutMiddleware(\BookStack\Http\Middleware\VerifyCsrfToken::class);
+    // BookStack 26.12 renamed its CSRF middleware. Name both: `::class` is only
+    // a string, so the one that does not exist in a version matches nothing.
+    $route->withoutMiddleware([
+        \BookStack\Http\Middleware\VerifyCsrfToken::class,
+        \BookStack\Http\Middleware\PreventRequestForgery::class,
+    ]);
 });

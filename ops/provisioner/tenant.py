@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 from pathlib import Path
 ROOT = Path('/home/flori/ventures2/bookstack/tenants')
 HERE = Path(__file__).resolve().parent
-IMAGE = 'lscr.io/linuxserver/bookstack:v26.05.4-ls283'
+IMAGE = 'lscr.io/linuxserver/bookstack:v26.12.1-ls307'
 DB_IMAGE = 'mariadb:11.4@sha256:611a2fcc5fa7c6ceb8644c6f74b25ede004ff6c3a6b38c8f8c23d3bbf6c26430'
 os.umask(0o077)
 KEY = Path('/home/flori/ventures2/bookstack/work/.backup.key')
@@ -282,6 +282,9 @@ def provision(path,email):
     if not (path/'.initialized').exists():
         php(path,"$v=json_decode(stream_get_contents(STDIN),true); $u=BookStack\\Users\\Models\\User::where('email','admin@admin.com')->first(); if (!$u) {$u=BookStack\\Users\\Models\\User::where('email',$v['email'])->firstOrFail();} $u->email=$v['email']; $u->password=Illuminate\\Support\\Facades\\Hash::make($v['secret']); $u->save();",{'email':values['BOOKSTACK_ADMIN_EMAIL'],'secret':values['BOOKSTACK_ADMIN_PASSWORD']})
         seed_starter_book(path, values['BOOKSTACK_ADMIN_EMAIL'])
+        # BookStack 26.12 starts new instances on its new editor (wysiwyg2024),
+        # whose pages Live Edit cannot open. Admins can still switch it.
+        php(path, "setting()->put('app-editor','wysiwyg');")
         (path/'.initialized').touch()
         try:
             backup(path, hot=True)

@@ -208,7 +208,7 @@ it("refreshes Stripe under the webhook lock and records both contracts on succes
   expect(state.operations).toEqual(["lock", "stripe-retrieve"]);
   expect(state.consents.map((values) => values.slice(0, 4))).toEqual([
     ["user_fixture", "team_fixture", "agb", "2026-09-08"],
-    ["user_fixture", "team_fixture", "avv", "2026-09-08"],
+    ["user_fixture", "team_fixture", "avv", "2026-12-27"],
   ]);
   await GET(request());
   expect(state.consents).toHaveLength(2);

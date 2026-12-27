@@ -255,3 +255,18 @@ it("makes an incomplete wiki access removal impossible to walk past", async () =
   expect(block).toContain("border-red-300");
   expect(block).toContain("Retry access removal");
 });
+
+it("lists Amazon SES (AWS EMEA SARL, Frankfurt, AMCS LLC) alongside Resend in legal and EU guide disclosures", async () => {
+  for (const file of [
+    "content/legal/avv.md",
+    "content/legal/datenschutz.md",
+    "app/eu-hosted-team-wiki/page.tsx",
+  ]) {
+    const text = await readFile(file, "utf8");
+    expect(text, `${file} must keep Resend Inc. listed while active`).toContain("Resend Inc.");
+    expect(text, `${file} must name Amazon Web Services EMEA SARL`).toContain("Amazon Web Services EMEA SARL");
+    expect(text, `${file} must name Amazon SES`).toContain("Amazon SES");
+    expect(text, `${file} must name Frankfurt region`).toContain("Frankfurt");
+    expect(text, `${file} must name AMCS LLC (USA)`).toContain("AMCS LLC (USA)");
+  }
+});

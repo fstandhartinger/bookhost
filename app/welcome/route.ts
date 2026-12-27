@@ -87,7 +87,10 @@ export async function GET(request: NextRequest) {
           }),
         );
       phase = "consent_persist";
-      for (const document of ["agb", "avv"]) {
+      for (const [document, version] of [
+        ["agb", "2026-09-08"],
+        ["avv", "2026-12-27"],
+      ] as const) {
         await client.query(
           `INSERT INTO consents(user_id,team_id,document,version,ip,user_agent)
            VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT(user_id,team_id,document,version) DO NOTHING`,
@@ -95,7 +98,7 @@ export async function GET(request: NextRequest) {
             user.id,
             team.id,
             document,
-            "2026-09-08",
+            version,
             clientIp(request),
             request.headers.get("user-agent")?.slice(0, 1024) || null,
           ],

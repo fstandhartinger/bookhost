@@ -1,6 +1,6 @@
 # Datenschutzerklärung
 
-Stand: 26.09.2026
+Stand: 27.12.2026
 
 Diese Erklärung gilt für die Website und Kontoverwaltung unter https://bookhost.co sowie für den von uns betriebenen Dienst BookHost. Bei personenbezogenen Inhalten in einer Kundeninstanz unterscheiden wir zwischen unserer eigenen Verantwortung für den Betrieb und der Auftragsverarbeitung für den jeweiligen Kunden.
 
@@ -36,7 +36,7 @@ Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. b DSGVO, soweit Sie selbst Vertragspar
 
 Der Versand erforderlicher Anmelde- und Vertragsnachrichten ist keine Werbung. Dabei werden Empfängeradresse, Nachrichteninhalt und technische Zustellinformationen verarbeitet.
 
-Passwort-Reset-Nachrichten, gegebenenfalls Login-Links und Benachrichtigungen versenden wir über einen Transaktions-E-Mail-Dienst; derzeit Resend Inc. (USA, EU-Datenverarbeitung nach Standardvertragsklauseln). Weitere Informationen: [Resend-Datenschutz](https://resend.com/legal/privacy-policy) und [Auftragsverarbeitung](https://resend.com/legal/dpa). Login-Links gelten 15 Minuten. Verwendete Token werden bei Einlösung gelöscht; abgelaufene Token werden bei der nächsten Anforderung eines Login-Links bereinigt.
+Passwort-Reset-Nachrichten, gegebenenfalls Login-Links und Benachrichtigungen versenden wir über einen Transaktions-E-Mail-Dienst: derzeit Resend Inc. (USA, EU-Datenverarbeitung nach Standardvertragsklauseln; [Resend-Datenschutz](https://resend.com/legal/privacy-policy), [Auftragsverarbeitung](https://resend.com/legal/dpa)) oder Amazon Simple Email Service (Amazon SES) über unseren Vertragspartner Amazon Web Services EMEA SARL (Luxemburg) in der AWS-Region Europa (Frankfurt). AWS führt AMCS LLC (USA) für Amazon SES in seiner Unterauftragsverarbeiterliste und beschreibt die Verarbeitungsorte anhand der gewählten Region und der Standorte der Endnutzer; es gelten der AWS-Datenschutzanhang und bei einschlägigen Drittlandübermittlungen die darin vorgesehenen EU-Standardvertragsklauseln und ergänzenden Garantien ([AWS-Datenschutzhinweise](https://aws.amazon.com/compliance/gdpr-center/), [AWS-Unterauftragsverarbeiterliste](https://aws.amazon.com/compliance/sub-processors/)). Login-Links gelten 15 Minuten. Verwendete Token werden bei Einlösung gelöscht; abgelaufene Token werden bei der nächsten Anforderung eines Login-Links bereinigt.
 
 ## 4. Optional: Anmeldung mit Google
 

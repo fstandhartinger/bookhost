@@ -23,7 +23,7 @@ const faqs: Faq[] = [
   {
     question: "Does any data leave the EU with BookHost?",
     answer:
-      "Wiki content and backups at Hetzner are processed in Germany and Finland. Stripe payments and optional Google sign-in can involve international processing, and transactional email is sent through Resend Inc. (USA) with EU data processing under standard contractual clauses. The AI features use TensorX in Ireland under its data processing agreement, with processing in Dublin and Helsinki; nothing is sent to TensorX without using or activating those features, and you stay the controller for what your workspace holds.",
+      "Wiki content and backups at Hetzner are processed in Germany and Finland. Stripe payments and optional Google sign-in can involve international processing, and transactional email is sent through Resend Inc. (USA, EU data processing under standard contractual clauses) or Amazon Simple Email Service (Amazon SES, Europe (Frankfurt) sending region, via Amazon Web Services EMEA SARL; AWS lists AMCS LLC (USA) on its sub-processor list under the AWS DPA and applicable EU standard contractual clauses). The AI features use TensorX in Ireland under its data processing agreement, with processing in Dublin and Helsinki; nothing is sent to TensorX without using or activating those features, and you stay the controller for what your workspace holds.",
   },
   {
     question: "Where are BookHost backups stored?",
@@ -209,6 +209,14 @@ export default function EuHostedTeamWikiPage() {
             <strong>Resend Inc.</strong> (USA): transactional email such as
             password resets and notifications, with EU data processing under
             standard contractual clauses.
+          </li>
+          <li>
+            <strong>Amazon Web Services EMEA SARL (Amazon SES)</strong>{" "}
+            (Luxembourg, Europe (Frankfurt) sending region): transactional email
+            such as password resets and notifications. AWS lists AMCS LLC (USA)
+            for Amazon SES on its sub-processor list and describes processing
+            locations based on the selected region and end-user locations; the
+            AWS DPA and applicable EU standard contractual clauses apply.
           </li>
           <li>
             <strong>TensorX Limited</strong> (Ireland): AI processing for the

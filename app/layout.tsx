@@ -141,7 +141,7 @@ export default function RootLayout({
                 bookhost<span className="text-moss">.</span>
               </span>
             </Link>
-            <div className="hidden items-center gap-7 text-sm text-muted md:flex">
+            <div className="hidden items-center gap-4 text-sm text-muted md:flex lg:gap-7">
               <Link href="/#features" className="transition hover:text-ink">
                 Features
               </Link>

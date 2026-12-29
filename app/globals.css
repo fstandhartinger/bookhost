@@ -237,7 +237,7 @@ code {
     @apply list-decimal space-y-2 pl-6 marker:text-moss;
   }
   .prose-guide table {
-    @apply w-full border-collapse text-left text-sm;
+    @apply block w-full max-w-full overflow-x-auto border-collapse text-left text-sm;
   }
   .prose-guide .table-wrap {
     @apply overflow-x-auto rounded-xl border border-ink/10;
